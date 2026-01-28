@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Attendance Viewer",
+  "version": "1.0.0",
+  "description": "View your CyberVidya attendance securely.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://kiet.cybervidya.net/*"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Check Attendance"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://kiet.cybervidya.net/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
